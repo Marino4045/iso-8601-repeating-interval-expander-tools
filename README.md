@@ -51,3 +51,10 @@ intervals (or fewer, if the repeat count is smaller).
 
 Inputs must carry an explicit UTC offset (`Z` or `±HH:MM`); a bare local time
 is rejected because it has no unambiguous instant.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
